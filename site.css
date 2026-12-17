@@ -73,7 +73,7 @@ h1, h2, h3 { font-family: var(--heading); font-weight: 600; letter-spacing: -.03
   text-wrap: balance;
 }
 .home-midway-quote a, .about-midway-quote a { color: var(--link); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
-.about-feature { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(30px, 5vw, 72px); align-items: center; margin-bottom: 52px; }
+.about-feature { display: block; max-width: 900px; margin: 0 auto 52px; }
 .about-midway-quote blockquote { margin: 0 0 18px; font: 400 clamp(24px, 2.6vw, 38px)/1.28 var(--serif); }
 footer.home-footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 23px; font-size: 13px; margin-top: 0; }
 .home-footer > div { display: flex; gap: 25px; flex-wrap: wrap; }
@@ -104,7 +104,7 @@ footer.home-footer { display: flex; justify-content: space-between; align-items:
   .home-introduction { padding-block: 45px; }
   .home-introduction p { font-size: 17px; }
   .home-midway-quote { padding-block: 44px; }
-  .about-feature { grid-template-columns: 1fr; gap: 24px; margin-bottom: 36px; }
+  .about-feature { margin-bottom: 36px; }
   footer.home-footer { display: block; }
   .home-footer > div { gap: 22px; margin-top: 13px; }
 }
