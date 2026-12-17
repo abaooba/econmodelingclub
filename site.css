@@ -110,7 +110,7 @@ footer.home-footer { display: flex; justify-content: space-between; align-items:
 }
 
 /* ==========================================================================
-   Refresh — fluid motion and a cleaner, modern finish.
+   Refresh: fluid motion and a cleaner, modern finish.
    Layered on top of the rules above; markup is unchanged.
    ========================================================================== */
 :root {
@@ -603,4 +603,35 @@ textarea:focus {
 footer,
 .home-footer {
   background: linear-gradient(180deg, #0f2742 0%, #09182b 100%);
+}
+
+.event-lead,
+.weekly-meetings,
+.journal-start,
+.article-page {
+  padding-inline: clamp(20px, 3vw, 36px);
+  border-radius: var(--radius-lg);
+}
+
+.contact-form,
+.contact-aside {
+  padding: 32px;
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 700px) {
+  .event-lead {
+    padding: 24px 20px;
+  }
+
+  .weekly-meetings,
+  .journal-start,
+  .article-page {
+    padding-inline: 20px;
+  }
+
+  .contact-form,
+  .contact-aside {
+    padding: 22px 18px;
+  }
 }
