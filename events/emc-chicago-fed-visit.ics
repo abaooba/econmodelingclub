@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Economic Modeling Club//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:chicago-fed-visit-20270113@econmodelingclub.org
+DTSTAMP:20261218T180000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:EMC visit to the Federal Reserve Bank of Chicago
+LOCATION:Federal Reserve Bank of Chicago\, 230 South LaSalle Street\, Chica
+ go\, IL 60604
+DESCRIPTION:Economic Modeling Club field trip. The board will share the dep
+ arture time and other details with members.
+URL:https://econmodelingclub.org/events/#chicago-fed
+END:VEVENT
+END:VCALENDAR
