@@ -520,6 +520,17 @@ figcaption,
   width: 100%;
 }
 
+.text-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 28px 40px;
+  align-items: start;
+}
+
+.text-photo img {
+  width: 100%;
+}
+
 .row-photo {
   max-width: 700px;
   margin-top: 28px;
@@ -530,15 +541,6 @@ figcaption,
 }
 
 /* Solow model */
-
-.model-text p {
-  margin-top: 14px;
-  color: var(--ink-2);
-}
-
-.row--model {
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-}
 
 .model-figure {
   max-width: 760px;
@@ -684,7 +686,6 @@ figcaption,
   color: var(--navy);
 }
 
-.model-text .model-note,
 .model-note {
   min-height: 4.5em;
   margin: 4px 0 16px;
@@ -734,6 +735,10 @@ input[type="range"] {
 .story > img {
   grid-column: 2;
   grid-row: 1 / span 2;
+}
+
+.story--text {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .story--lead h3 {
@@ -1228,6 +1233,10 @@ input[type="range"] {
     grid-template-columns: 140px minmax(0, 1fr) 240px;
   }
 
+  .text-photo {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
   .person {
     grid-template-columns: 200px minmax(0, 1fr) 120px;
     column-gap: 24px;
@@ -1289,7 +1298,6 @@ input[type="range"] {
 
 @media (max-width: 900px) {
   .row,
-  .row--model,
   .opening,
   .form-page {
     grid-template-columns: minmax(0, 1fr);
@@ -1369,6 +1377,11 @@ input[type="range"] {
   .story {
     grid-template-columns: minmax(0, 1fr) 96px;
     column-gap: 20px;
+  }
+
+  .story--text,
+  .text-photo {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .story > img {
