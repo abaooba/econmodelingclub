@@ -4,3 +4,7 @@
 
 /events/*.ics
   Content-Type: text/calendar; charset=utf-8
+
+# Give a font a new file name if it ever changes, or returning visitors keep the old one.
+/assets/fonts/*
+  Cache-Control: public, max-age=2592000

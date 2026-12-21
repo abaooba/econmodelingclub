@@ -29,17 +29,33 @@ function initMenu() {
     }
   });
 
+  document.addEventListener("click", (event) => {
+    if (nav.classList.contains("is-open") && !event.target.closest(".site-header")) setOpen(false);
+  });
+
   window.matchMedia("(min-width: 1021px)").addEventListener("change", (event) => {
     if (event.matches) setOpen(false);
   });
 }
 
-// Pre-select the "I'm interested in" dropdown on /contact/?interest=...
-function initContactInterest() {
+// data-until="2027-01-14" hides an element from the start of that day (local time);
+// data-from shows one from that day. Used for event details that go out of date.
+function initDatedContent() {
+  const started = (date) => new Date() >= new Date(`${date}T00:00:00`);
+  document.querySelectorAll("[data-until]").forEach((element) => {
+    element.hidden = started(element.dataset.until);
+  });
+  document.querySelectorAll("[data-from]").forEach((element) => {
+    element.hidden = !started(element.dataset.from);
+  });
+}
+
+// Pre-select the topic on /contact/?interest=...
+function initContactTopic() {
   const select = document.querySelector('select[name="interest"]');
   if (!select) return;
   const interest = new URLSearchParams(window.location.search).get("interest");
-  if (interest && ["membership", "speaking", "research", "general"].includes(interest)) {
+  if (interest && [...select.options].some((option) => option.value === interest)) {
     select.value = interest;
   }
 }
@@ -59,6 +75,130 @@ function initMembershipForm() {
 
   attend.addEventListener("change", sync);
   sync();
+}
+
+const BOARD_EMAILS = ["alexander.reyes.2028@ucls.uchicago.edu", "blurye@ucls.uchicago.edu"];
+
+function fieldProblem(field) {
+  const value = field.value.trim();
+  if (!value) return field.required ? field.dataset.error || "Fill in this field." : "";
+  if (field.type === "email") {
+    if (field.validity.typeMismatch) return "Enter a full email address, such as name@example.com.";
+    const domain = field.dataset.domain;
+    if (domain && !value.toLowerCase().endsWith(`@${domain}`)) return `Use your @${domain} address.`;
+  }
+  return "";
+}
+
+function showFieldProblem(field, problem) {
+  const id = `${field.id}-error`;
+  const describedBy = (field.getAttribute("aria-describedby") || "").split(" ").filter((item) => item && item !== id);
+  let message = document.getElementById(id);
+  if (problem) {
+    if (!message) {
+      message = document.createElement("p");
+      message.id = id;
+      message.className = "field-error";
+      field.after(message);
+    }
+    message.textContent = problem;
+    describedBy.unshift(id);
+    field.setAttribute("aria-invalid", "true");
+  } else {
+    message?.remove();
+    field.removeAttribute("aria-invalid");
+  }
+  if (describedBy.length) field.setAttribute("aria-describedby", describedBy.join(" "));
+  else field.removeAttribute("aria-describedby");
+}
+
+// Shown when the site's host does not accept the form, so that nothing typed is lost.
+function showFallback(form, fields) {
+  const text = fields
+    .map((field) => {
+      const answer = field.tagName === "SELECT" ? field.selectedOptions[0].textContent : field.value.trim();
+      return `${field.dataset.label}: ${answer}`;
+    })
+    .join("\n");
+
+  form.querySelector(".form-fallback")?.remove();
+  const panel = document.createElement("div");
+  panel.className = "form-fallback";
+  panel.tabIndex = -1;
+  panel.setAttribute("role", "group");
+  panel.setAttribute("aria-labelledby", "fallback-title");
+  panel.innerHTML = `
+    <h3 id="fallback-title">This hasn’t been sent yet</h3>
+    <p>The form couldn’t be delivered from this page. Send the same answers to the co-founders by email instead.</p>
+    <div class="btn-row">
+      <a class="btn">Open in email</a>
+      <button class="btn btn--ghost" type="button">Copy the text</button>
+    </div>
+    <p class="field-hint"></p>`;
+  panel.querySelector("a").href =
+    `mailto:${BOARD_EMAILS.join(",")}?subject=${encodeURIComponent(form.dataset.subject)}&body=${encodeURIComponent(text.replace(/\n/g, "\r\n"))}`;
+  panel.querySelector(".field-hint").textContent = `Send it to ${BOARD_EMAILS.join(" and ")}.`;
+
+  const copy = panel.querySelector("button");
+  copy.hidden = !navigator.clipboard;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      copy.textContent = "Text copied";
+    } catch {
+      copy.textContent = "Copy failed";
+    }
+  });
+
+  form.append(panel);
+  panel.focus();
+}
+
+function initForms() {
+  document.querySelectorAll("form.js-form").forEach((form) => {
+    const fields = [...form.querySelectorAll("[data-label]")];
+    const submit = form.querySelector('button[type="submit"]');
+    form.noValidate = true;
+
+    fields.forEach((field) => {
+      field.addEventListener("change", () => showFieldProblem(field, fieldProblem(field)));
+      field.addEventListener("input", () => {
+        if (field.getAttribute("aria-invalid") && !fieldProblem(field)) showFieldProblem(field, "");
+      });
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      fields.forEach((field) => showFieldProblem(field, fieldProblem(field)));
+      const firstProblem = fields.find((field) => field.getAttribute("aria-invalid"));
+      if (firstProblem) {
+        firstProblem.focus();
+        return;
+      }
+
+      const label = submit.textContent;
+      submit.disabled = true;
+      submit.textContent = "Sending…";
+      let sent = false;
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(new FormData(form)).toString(),
+        });
+        sent = response.ok;
+      } catch {
+        sent = false;
+      }
+      if (sent) {
+        window.location.assign(form.action);
+        return;
+      }
+      submit.disabled = false;
+      submit.textContent = label;
+      showFallback(form, fields);
+    });
+  });
 }
 
 function initCopyLinks() {
@@ -148,6 +288,8 @@ function initSolow(root) {
     outputPoint.setAttribute("cy", fixed(sy(yStar)));
     tick.setAttribute("x", x);
     place(investLabel, m.x1, sy(s * f(m.kMax)));
+    // Near the axis there is no room below the curve for its label.
+    investLabel.classList.toggle("is-above", s < 0.2);
 
     const percent = Math.round(s * 100);
     q("[data-solow-s-out]").textContent = `${percent}%`;
@@ -174,8 +316,10 @@ function initSolow(root) {
 // Runs last, so every constant above is initialized before any init function uses it.
 ready(() => {
   initMenu();
-  initContactInterest();
+  initDatedContent();
+  initContactTopic();
   initMembershipForm();
+  initForms();
   initCopyLinks();
   document.querySelectorAll("[data-solow]").forEach(initSolow);
 });

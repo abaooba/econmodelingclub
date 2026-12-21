@@ -6,7 +6,7 @@
   <title>Contact EMC · Economic Modeling Club</title>
   <meta name="description" content="Contact EMC at U-High about membership, guest speakers, and student research.">
   <link rel="canonical" href="https://econmodelingclub.org/contact/">
-  <meta name="theme-color" content="#0f2742">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Economic Modeling Club">
   <meta property="og:title" content="Contact the Economic Modeling Club">
@@ -26,214 +26,105 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="utility-bar on-dark">
-    <div class="container utility-inner">
-      <p><span class="utility-long">A student-run club at the </span>University of Chicago Laboratory Schools</p>
-      <ul>
-        <li class="utility-meetings">Meetings Tue &amp; Thu at lunch</li>
-        <li><a href="https://www.instagram.com/uhigheconmodeling/" target="_blank" rel="noreferrer">Instagram</a></li>
-      </ul>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/">
-        <img src="/assets/emc-seal-192.png" width="58" height="58" alt="">
-        <span>
-          <span class="brand-name">Economic Modeling Club</span>
-          <span class="brand-sub">U-High · Hyde Park, Chicago · Est. 2026</span>
-        </span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation"><span class="menu-toggle-icon" aria-hidden="true"></span><span class="menu-toggle-label">Menu</span></button>
-      <nav id="main-navigation" class="primary-nav" aria-label="Main">
-        <a href="/about/">About</a>
-        <a href="/board/">Leadership</a>
-        <a href="/events/">Events</a>
-        <a href="/journal/">59th Street Journal</a>
-        <a href="/contact/" aria-current="page">Contact</a>
-        <a class="nav-cta" href="/join/">Join EMC</a>
-      </nav>
+  <header>
+    <div class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <img src="/assets/emc-seal-144.webp" width="58" height="58" alt="">
+          <span>
+            <span class="brand-name">Economic Modeling Club</span>
+            <span class="brand-sub">University of Chicago Laboratory Schools</span>
+          </span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation"><span class="menu-toggle-icon" aria-hidden="true"></span><span class="menu-toggle-label">Menu</span></button>
+        <nav id="main-navigation" class="primary-nav" aria-label="Main">
+          <a href="/about/">About</a>
+          <a href="/board/">Leadership</a>
+          <a href="/events/">Events</a>
+          <a href="/journal/">59th Street Journal</a>
+          <a href="/contact/" aria-current="page">Contact</a>
+          <a class="nav-cta" href="/join/">Join EMC</a>
+        </nav>
+      </div>
     </div>
   </header>
 
-  <main id="main">
-    <div class="page-header">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Contact</li></ol></nav>
-        <p class="eyebrow">Get in touch</p>
-        <h1>Contact EMC</h1>
-        <p class="lede">Questions about joining, speakers, or our research? Get in touch.</p>
-      </div>
+  <main id="main" class="container">
+    <div class="page-head">
+      <h1>Contact EMC</h1>
     </div>
 
-    <section class="section" aria-label="Ways to contact the club">
-      <div class="container">
-        <div class="contact-cards">
-          <div class="contact-card">
-            <h2>Alexander Reyes</h2>
-            <p>Co-founder</p>
-            <a href="mailto:alexander.reyes.2028@ucls.uchicago.edu">alexander.reyes.2028@ucls.uchicago.edu</a>
-          </div>
-          <div class="contact-card">
-            <h2>Ben Lurye</h2>
-            <p>Co-founder</p>
-            <a href="mailto:blurye@ucls.uchicago.edu">blurye@ucls.uchicago.edu</a>
-          </div>
-        </div>
-
-        <div class="form-layout contact-layout">
-          <div class="form-panel">
-            <h2 id="message-title">Send a message to the board</h2>
-            <p class="form-intro">Choose a topic and write a short message. All fields are required.</p>
-            <form name="contact" method="POST" action="/thank-you/" data-netlify="true" data-netlify-honeypot="website">
-              <input type="hidden" name="form-name" value="contact">
-              <p class="honeypot" aria-hidden="true">
-                <label>Website <input name="website" tabindex="-1" autocomplete="off"></label>
-              </p>
-              <div class="form-row">
-                <div class="field">
-                  <label for="c-name">Your name</label>
-                  <input id="c-name" name="name" required maxlength="120" autocomplete="name">
-                </div>
-                <div class="field">
-                  <label for="c-email">Email address</label>
-                  <input id="c-email" type="email" name="email" required maxlength="254" autocomplete="email">
-                </div>
+    <div class="form-page">
+      <section aria-labelledby="message-title">
+        <h2 id="message-title">Message the board</h2>
+        <p class="form-intro">All fields are required.</p>
+          <form class="js-form" name="contact" data-subject="Message from the EMC website" method="POST" action="/thank-you/" data-netlify="true" data-netlify-honeypot="website">
+            <input type="hidden" name="form-name" value="contact">
+            <p class="honeypot" aria-hidden="true">
+              <label for="c-website">Leave this field empty</label> <input id="c-website" type="text" name="website" tabindex="-1" autocomplete="off">
+            </p>
+            <div class="form-row">
+              <div class="field">
+                <label for="c-name">Your name</label>
+                <input id="c-name" type="text" name="name" data-label="Name" data-error="Enter your name." required maxlength="120" autocomplete="name">
               </div>
               <div class="field">
-                <label for="c-interest">I’m interested in</label>
-                <select id="c-interest" name="interest">
-                  <option value="membership">Joining the club</option>
-                  <option value="speaking">Suggesting or becoming a speaker</option>
-                  <option value="research">Collaborating on the research paper</option>
-                  <option value="general" selected>Something else</option>
-                </select>
+                <label for="c-email">Email address</label>
+                <input id="c-email" type="email" name="email" data-label="Email" data-error="Enter your email address." spellcheck="false" required maxlength="254" autocomplete="email">
               </div>
-              <div class="field">
-                <label for="c-message">Message</label>
-                <textarea id="c-message" name="message" required maxlength="5000" rows="6"></textarea>
-              </div>
-              <div class="form-footer">
-                <p>Netlify Forms collects your message for the club board. Read our <a href="/privacy/">privacy note</a>.</p>
-                <button class="btn" type="submit">Send to the board</button>
-              </div>
-            </form>
-          </div>
+            </div>
+            <div class="field">
+              <label for="c-interest">Topic</label>
+              <select id="c-interest" name="interest" data-label="Topic" data-error="Choose a topic." required>
+                <option value="" disabled selected>Select a topic</option>
+                <option value="membership">Joining the club</option>
+                <option value="events">Events and field trips</option>
+                <option value="speaking">Suggesting or becoming a speaker</option>
+                <option value="research">Collaborating on the research paper</option>
+                <option value="general">Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-message">Message</label>
+              <textarea id="c-message" name="message" data-label="Message" data-error="Write a short message." required maxlength="5000" rows="6"></textarea>
+            </div>
+            <div class="form-footer">
+              <p>Your message goes to the club board. Read our <a href="/privacy/">privacy note</a>.</p>
+              <button class="btn" type="submit">Send to the board</button>
+            </div>
+          </form>
+      </section>
 
-          <div class="aside-stack">
-            <section class="aside-block" aria-labelledby="in-person-title">
-              <h2 id="in-person-title">Meet us in person</h2>
-              <dl class="schedule">
-              <dt>Tuesday</dt>
-              <dd>Lunch · Room C303</dd>
-              <dt>Thursday</dt>
-              <dd>Lunch · Room C119</dd>
-            </dl>
-            </section>
-            <section class="aside-block" aria-labelledby="directory-title">
-              <h2 id="directory-title">Board contacts by area</h2>
-              <ul class="directory">
-                <li>
-                  <span>Opportunity &amp; outreach</span>
-                  <strong>Ian Galvez Garcia</strong>
-                  <a href="mailto:igalvezgarcia@ucls.uchicago.edu">igalvezgarcia@ucls.uchicago.edu</a>
-                </li>
-                <li>
-                  <span>Education</span>
-                  <strong>Sutton Snyder</strong>
-                  <a href="mailto:ssnyder30@ucls.uchicago.edu">ssnyder30@ucls.uchicago.edu</a>
-                </li>
-                <li>
-                  <span>Media</span>
-                  <strong>Gabriel Shalev</strong>
-                  <a href="mailto:gshalev@ucls.uchicago.edu">gshalev@ucls.uchicago.edu</a>
-                  <strong>Jack Yagan</strong>
-                  <a href="mailto:jyagan@ucls.uchicago.edu">jyagan@ucls.uchicago.edu</a>
-                </li>
-                <li>
-                  <span>Technology &amp; website</span>
-                  <strong>Nikolas Gulyayev</strong>
-                  <a href="mailto:ngulyayev@ucls.uchicago.edu">ngulyayev@ucls.uchicago.edu</a>
-                </li>
-                <li>
-                  <span>Club announcements</span>
-                  <a href="https://www.instagram.com/uhigheconmodeling/" target="_blank" rel="noreferrer">Instagram @uhigheconmodeling</a>
-                </li>
-              </ul>
-              <p class="caption">We welcome speaker suggestions and students interested in helping with our first research paper.</p>
-            </section>
-          </div>
-        </div>
+      <div class="side-notes">
+        <h2>Email a board member</h2>
+        <ul class="contacts">
+          <li>Alexander Reyes, co-founder<br><a href="mailto:alexander.reyes.2028@ucls.uchicago.edu">alexander.reyes.2028<wbr>@ucls.uchicago.edu</a></li>
+          <li>Ben Lurye, co-founder<br><a href="mailto:blurye@ucls.uchicago.edu">blurye<wbr>@ucls.uchicago.edu</a></li>
+          <li>Ian Galvez Garcia, opportunity and outreach<br><a href="mailto:igalvezgarcia@ucls.uchicago.edu">igalvezgarcia<wbr>@ucls.uchicago.edu</a></li>
+          <li>Sutton Snyder, education<br><a href="mailto:ssnyder30@ucls.uchicago.edu">ssnyder30<wbr>@ucls.uchicago.edu</a></li>
+          <li>Gabriel Shalev, media<br><a href="mailto:gshalev@ucls.uchicago.edu">gshalev<wbr>@ucls.uchicago.edu</a></li>
+          <li>Jack Yagan, media<br><a href="mailto:jyagan@ucls.uchicago.edu">jyagan<wbr>@ucls.uchicago.edu</a></li>
+          <li>Nikolas Gulyayev, technology and website<br><a href="mailto:ngulyayev@ucls.uchicago.edu">ngulyayev<wbr>@ucls.uchicago.edu</a></li>
+        </ul>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <img src="/assets/emc-seal-192.png" width="72" height="72" alt="">
-          <div>
-            <p class="footer-name">Economic Modeling Club</p>
-            <p>A student-run club at the University of Chicago Laboratory Schools, founded in 2026. Members build economic models, work with data, learn from economists, and publish their work in the 59th Street Journal.</p>
-          </div>
-        </div>
-        <div class="footer-meet">
-          <h2 class="footer-heading">Weekly meetings</h2>
-          <dl class="schedule">
-            <dt>Tuesday</dt>
-            <dd>Lunch · Room C303</dd>
-            <dt>Thursday</dt>
-            <dd>Lunch · Room C119</dd>
-          </dl>
-          <a class="btn btn--light" href="/join/">Join EMC</a>
-        </div>
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">Economic Modeling Club</p>
+        <p>University of Chicago Laboratory Schools<br>Hyde Park, Chicago</p>
       </div>
-      <nav class="footer-nav" aria-label="Footer">
-        <div>
-          <h2 class="footer-heading">The club</h2>
-          <ul>
-            <li><a href="/about/">About EMC</a></li>
-            <li><a href="/board/">Current leadership</a></li>
-            <li><a href="/leadership/past/">Past boards</a></li>
-            <li><a href="/join/">Membership</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="footer-heading">Programs</h2>
-          <ul>
-            <li><a href="/events/">Events &amp; speakers</a></li>
-            <li><a href="/events/#chicago-fed">Chicago Fed visit</a></li>
-            <li><a href="/events/#get-involved">Research collaboration</a></li>
-            <li><a href="/about/#solow">The Solow model</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="footer-heading">The Journal</h2>
-          <ul>
-            <li><a href="/journal/">Latest articles</a></li>
-            <li><a href="/newsroom/">Write for the Journal</a></li>
-            <li><a href="/terms/#journal">Editorial standards</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="footer-heading">Contact</h2>
-          <ul>
-            <li><a href="/contact/">Contact the board</a></li>
-            <li><a href="mailto:alexander.reyes.2028@ucls.uchicago.edu">Email Alexander Reyes</a></li>
-            <li><a href="mailto:blurye@ucls.uchicago.edu">Email Ben Lurye</a></li>
-            <li><a href="https://www.instagram.com/uhigheconmodeling/" target="_blank" rel="noreferrer">Instagram @uhigheconmodeling</a></li>
-          </ul>
-        </div>
-      </nav>
-      <div class="footer-bottom">
-        <p>© 2026 Economic Modeling Club. Student-run. Views in the 59th Street Journal belong to their authors.</p>
-        <ul>
-          <li><a href="/privacy/">Privacy</a></li>
-          <li><a href="/terms/">Site terms &amp; editorial notes</a></li>
-        </ul>
-      </div>
+      <p>Meetings are at lunch: Tuesdays in Room&nbsp;C303, Thursdays in Room&nbsp;C119.</p>
+      <ul>
+        <li><a href="/contact/">Contact the board</a></li>
+        <li><a href="https://www.instagram.com/uhigheconmodeling/" target="_blank" rel="noreferrer">Instagram</a></li>
+        <li><a href="/newsroom/">Write for the Journal</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Site terms and editorial notes</a></li>
+      </ul>
+      <p class="footer-note">© Economic Modeling Club. Views in the 59th Street Journal belong to their authors.</p>
     </div>
   </footer>
 
