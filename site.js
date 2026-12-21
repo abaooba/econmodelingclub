@@ -288,6 +288,8 @@ function initSolow(root) {
     outputPoint.setAttribute("cy", fixed(sy(yStar)));
     tick.setAttribute("x", x);
     place(investLabel, m.x1, sy(s * f(m.kMax)));
+    // Near the axis there is no room below the curve for its label.
+    investLabel.classList.toggle("is-above", s < 0.2);
 
     const percent = Math.round(s * 100);
     q("[data-solow-s-out]").textContent = `${percent}%`;
