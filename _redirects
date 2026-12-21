@@ -1,0 +1,3 @@
+# "!" is needed because the redirect pages for GitHub Pages still exist at these addresses.
+/leadership       /board/  301!
+/leadership/past  /board/  301!
